@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Genero {
+  id     Int     @id @default(autoincrement())
+  nome   String  @unique // Nome único para não termos gêneros repetidos (ex: "Ação")
+  filmes Filme[]
+}
+
+model Filme {
+  id                  Int      @id @default(autoincrement())
+  titulo              String
+  generoId            Int
+  genero              Genero   @relation(fields: [generoId], references: [id])
+  duracao             Int      // Duração em minutos
+  classificacaoEtaria Int
+  sessoes             Sessao[]
+}
+
+model Sala {
+  id         Int      @id @default(autoincrement())
+  numero     Int      @unique
+  capacidade Int
+  sessoes    Sessao[]
+}
+
+model Sessao {
+  id            Int        @id @default(autoincrement())
+  filmeId       Int
+  filme         Filme      @relation(fields: [filmeId], references: [id])
+  salaId        Int
+  sala          Sala       @relation(fields: [salaId], references: [id])
+  dataHorario   DateTime
+  valorIngresso Float
+  ingressos     Ingresso[]
+}
+
+model Ingresso {
+  id        Int      @id @default(autoincrement())
+  sessaoId  Int
+  sessao    Sessao   @relation(fields: [sessaoId], references: [id])
+  pedidoId  Int?     // O ingresso pode estar associado a um pedido
+  pedido    Pedido?  @relation(fields: [pedidoId], references: [id])
+  tipo      String   // "Inteira" ou "Meia"
+  valorPago Float
+}
+
+model Combo {
+  id        Int      @id @default(autoincrement())
+  nome      String
+  descricao String
+  preco     Float
+  pedidos   Pedido[] // Relação N:N implícita (um combo pode estar em vários pedidos)
+}
+
+model Pedido {
+  id         Int        @id @default(autoincrement())
+  ingressos  Ingresso[] // Relação 1:N (um pedido tem vários ingressos)
+  combos     Combo[]    // Relação N:N (um pedido tem vários combos)
+  valorTotal Float      @default(0)
+  dataHora   DateTime   @default(now())
+}
