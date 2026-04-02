@@ -6,18 +6,18 @@ import { CreateFilmeDto } from './dto/create-filme.dto';
 export class FilmeService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(createFilmeDto: CreateFilmeDto) {
-    const genero = await this.prisma.genero.findUnique({
+  async create(createFilmeDto: CreateFilmeDto) {
+    const generoExistente = await this.prisma.genero.findUnique({
       where: { id: createFilmeDto.generoId },
     });
 
-    if (!genero) {
+    if (!generoExistente) {
       throw new NotFoundException('Gênero informado não existe.');
     }
 
     return this.prisma.filme.create({
       data: createFilmeDto,
-      include: {
+      include: {
         genero: true,
       },
     });

@@ -25,8 +25,8 @@ export class SalaService {
   }
 
   async findOne(id: number) {
-    const sala = await this.prisma.sala.findUnique({ where: { id } });
-    if (!sala) throw new NotFoundException('Sala não encontrada.');
-    return sala;
+    const salaBuscada = await this.prisma.sala.findUnique({ where: { id } });
+    if (!salaBuscada) throw new NotFoundException('Sala não encontrada.');
+    return salaBuscada;
   }
 }
