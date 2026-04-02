@@ -1,8 +1,8 @@
 {
-  "name": "temp",
-  "version": "0.0.1",
-  "description": "",
-  "author": "",
+  "name": "meu-cinema",
+  "version": "1.0.0",
+  "description": "API do meu projeto de cinema",
+  "author": "Daniel",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {

@@ -12,8 +12,8 @@ async function bootstrap() {
         transform: true,
     }));
     const config = new swagger_1.DocumentBuilder()
-        .setTitle('Cinema API')
-        .setDescription('API RESTful para gerenciamento de sessoes, ingressos, pedidos e combos de cinema')
+        .setTitle('Meu Cinema API')
+        .setDescription('API RESTful exclusiva do meu projeto de cinema')
         .setVersion('1.0')
         .build();
     const document = swagger_1.SwaggerModule.createDocument(app, config);

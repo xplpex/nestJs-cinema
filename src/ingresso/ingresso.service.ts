@@ -6,25 +6,18 @@ import { CreateIngressoDto } from './dto/create-ingresso.dto';
 export class IngressoService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(createIngressoDto: CreateIngressoDto) {
-    // Relacionamento necessário: Precisamos achar a Sessão e também incluir as informações da Sala associada
+  async create(createIngressoDto: CreateIngressoDto) {
     const sessao = await this.prisma.sessao.findUnique({
       where: { id: createIngressoDto.sessaoId },
       include: { sala: true }
     });
 
-    if (!sessao) throw new NotFoundException('Sessão informada não existe.');
-
-    // ==========================================
-    // REGRA DE NEGÓCIO: Controle de Capacidade (Ingresso)
-    // Permitir a venda apenas se a quantidade total vendida for menor que a capacidade da sala.
-    // ==========================================
+    if (!sessao) throw new NotFoundException('Sessão informada não existe.');
     const ingressosVendidos = await this.prisma.ingresso.count({
       where: { sessaoId: sessao.id }
     });
 
-    if (ingressosVendidos >= sessao.sala.capacidade) {
-      // Se a contagem de ingressos no banco para esta sessão já atingiu a capacidade, barramos
+    if (ingressosVendidos >= sessao.sala.capacidade) {
       throw new ConflictException(`Capacidade esgotada. A sala tem limite de ${sessao.sala.capacidade} lugares.`);
     }
 

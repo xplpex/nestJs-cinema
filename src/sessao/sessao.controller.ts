@@ -10,8 +10,7 @@ export class SessaoController {
 
   @Post()
   @ApiOperation({ summary: 'Abre uma nova sessão para exibição' })
-  create(@Body() createSessaoDto: CreateSessaoDto) {
-    // O controller apenas recebe o Body garantido pelo ValidationPipe, tudo vai pro service.
+  create(@Body() createSessaoDto: CreateSessaoDto) {
     return this.sessaoService.create(createSessaoDto);
   }
 

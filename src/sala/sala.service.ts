@@ -6,8 +6,7 @@ import { CreateSalaDto } from './dto/create-sala.dto';
 export class SalaService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(createSalaDto: CreateSalaDto) {
-    // Garante que o número da sala é único antes de tentar salvar
+  async create(createSalaDto: CreateSalaDto) {
     const salaExistente = await this.prisma.sala.findUnique({
       where: { numero: createSalaDto.numero },
     });

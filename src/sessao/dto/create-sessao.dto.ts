@@ -13,7 +13,7 @@ export class CreateSessaoDto {
   salaId: number;
 
   @ApiProperty({ description: 'Data e Hora de início da sessão (formato ISO 8601)', example: '2023-11-20T19:00:00Z' })
-  @IsDateString() // Valida se é uma string que o JavaScript consegue converter para Date
+  @IsDateString()
   @IsNotEmpty()
   dataHorario: string;
 

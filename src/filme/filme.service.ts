@@ -6,10 +6,7 @@ import { CreateFilmeDto } from './dto/create-filme.dto';
 export class FilmeService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(createFilmeDto: CreateFilmeDto) {
-    // É importante conferir se o gênero atrelado ao filme existe.
-    // O banco já emitiria erro caso não existisse (foreign key constraint failure), 
-    // mas testar antes permite retornar uma mensagem mais amigável.
+  async create(createFilmeDto: CreateFilmeDto) {
     const genero = await this.prisma.genero.findUnique({
       where: { id: createFilmeDto.generoId },
     });
@@ -20,8 +17,7 @@ export class FilmeService {
 
     return this.prisma.filme.create({
       data: createFilmeDto,
-      include: {
-        // Inclui os dados do gênero populados na resposta (Join)
+      include: {
         genero: true,
       },
     });
@@ -29,7 +25,7 @@ export class FilmeService {
 
   async findAll() {
     return this.prisma.filme.findMany({
-      include: { genero: true }, // Popula a tabela Genero nas respostas em vez de apenas o ID
+      include: { genero: true },
     });
   }
 
