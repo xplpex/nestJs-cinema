@@ -20,13 +20,19 @@ class CreateFilmeDto {
 }
 exports.CreateFilmeDto = CreateFilmeDto;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Título do filme', example: 'Vingadores: Ultimato' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Título do filme',
+        example: 'Vingadores: Ultimato',
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
 ], CreateFilmeDto.prototype, "titulo", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'ID do gênero (deve já existir no banco)', example: 1 }),
+    (0, swagger_1.ApiProperty)({
+        description: 'ID do gênero (deve já existir no banco)',
+        example: 1,
+    }),
     (0, class_validator_1.IsNumber)(),
     (0, class_validator_1.Min)(1),
     __metadata("design:type", Number)
@@ -38,7 +44,10 @@ __decorate([
     __metadata("design:type", Number)
 ], CreateFilmeDto.prototype, "duracao", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Classificação etária (0 significa livre)', example: 12 }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Classificação etária (0 significa livre)',
+        example: 12,
+    }),
     (0, class_validator_1.IsNumber)(),
     (0, class_validator_1.Min)(0),
     __metadata("design:type", Number)

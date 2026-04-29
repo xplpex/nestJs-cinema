@@ -4,6 +4,6 @@ import { SalaService } from './sala.service';
 
 @Module({
   controllers: [SalaController],
-  providers: [SalaService]
+  providers: [SalaService],
 })
 export class SalaModule {}

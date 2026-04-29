@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -52,17 +52,25 @@ model Ingresso {
 }
 
 model Combo {
-  id        Int      @id @default(autoincrement())
-  nome      String
-  descricao String
-  preco     Float
-  pedidos   Pedido[] // Relação N:N implícita (um combo pode estar em vários pedidos)
+  id          Int               @id @default(autoincrement())
+  nome        String
+  descricao   String
+  preco       Float
+  itensPedido ItemPedidoCombo[]
 }
 
 model Pedido {
-  id         Int        @id @default(autoincrement())
+  id         Int               @id @default(autoincrement())
   ingressos  Ingresso[] // Relação 1:N (um pedido tem vários ingressos)
-  combos     Combo[]    // Relação N:N (um pedido tem vários combos)
-  valorTotal Float      @default(0)
-  dataHora   DateTime   @default(now())
+  itensCombo ItemPedidoCombo[] // Relação N:N explícita para suportar múltiplos combos iguais
+  valorTotal Float             @default(0)
+  dataHora   DateTime          @default(now())
+}
+
+model ItemPedidoCombo {
+  id       Int    @id @default(autoincrement())
+  pedidoId Int
+  comboId  Int
+  pedido   Pedido @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  combo    Combo  @relation(fields: [comboId], references: [id], onDelete: Cascade)
 }

@@ -16,7 +16,7 @@ exports.FilmeModule = FilmeModule;
 exports.FilmeModule = FilmeModule = __decorate([
     (0, common_1.Module)({
         controllers: [filme_controller_1.FilmeController],
-        providers: [filme_service_1.FilmeService]
+        providers: [filme_service_1.FilmeService],
     })
 ], FilmeModule);
 //# sourceMappingURL=filme.module.js.map

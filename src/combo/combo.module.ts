@@ -4,6 +4,6 @@ import { ComboService } from './combo.service';
 
 @Module({
   controllers: [ComboController],
-  providers: [ComboService]
+  providers: [ComboService],
 })
 export class ComboModule {}

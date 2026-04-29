@@ -19,19 +19,28 @@ class CreateComboDto {
 }
 exports.CreateComboDto = CreateComboDto;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Nome do Combo', example: 'Pipoca Grande + Refri 500ml' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Nome do Combo',
+        example: 'Pipoca Grande + Refri 500ml',
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
 ], CreateComboDto.prototype, "nome", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Descrição dos itens inclusos no combo', example: 'Acompanha M&Ms' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Descrição dos itens inclusos no combo',
+        example: 'Acompanha M&Ms',
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
 ], CreateComboDto.prototype, "descricao", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Valor financeiro do combo inteiro', example: 45.90 }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Valor financeiro do combo inteiro',
+        example: 45.9,
+    }),
     (0, class_validator_1.IsNumber)(),
     (0, class_validator_1.Min)(0),
     __metadata("design:type", Number)

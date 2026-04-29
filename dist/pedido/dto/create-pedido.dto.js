@@ -18,13 +18,19 @@ class CreatePedidoDto {
 }
 exports.CreatePedidoDto = CreatePedidoDto;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Lista de IDs de Ingressos atrelados a compra', example: [1, 2] }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Lista de IDs de Ingressos atrelados a compra',
+        example: [1, 2],
+    }),
     (0, class_validator_1.IsArray)(),
     (0, class_validator_1.IsNumber)({}, { each: true }),
     __metadata("design:type", Array)
 ], CreatePedidoDto.prototype, "ingressosIds", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Lista de IDs de Lanches/Combos selecionados', example: [1] }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Lista de IDs de Lanches/Combos selecionados',
+        example: [1],
+    }),
     (0, class_validator_1.IsArray)(),
     (0, class_validator_1.IsNumber)({}, { each: true }),
     __metadata("design:type", Array)

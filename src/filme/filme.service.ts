@@ -30,11 +30,11 @@ export class FilmeService {
   }
 
   async findOne(id: number) {
-    const filme = await this.prisma.filme.findUnique({ 
+    const filme = await this.prisma.filme.findUnique({
       where: { id },
-      include: { genero: true }
+      include: { genero: true },
     });
-    
+
     if (!filme) throw new NotFoundException('Filme não encontrado');
     return filme;
   }

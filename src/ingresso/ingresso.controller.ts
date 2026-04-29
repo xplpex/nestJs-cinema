@@ -1,4 +1,11 @@
-import { Controller, Get, Post, Body, Param, ParseIntPipe } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  ParseIntPipe,
+} from '@nestjs/common';
 import { IngressoService } from './ingresso.service';
 import { CreateIngressoDto } from './dto/create-ingresso.dto';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
@@ -9,7 +16,9 @@ export class IngressoController {
   constructor(private readonly ingressoService: IngressoService) {}
 
   @Post()
-  @ApiOperation({ summary: 'Emite a venda de um ingresso unitário para uma sessão' })
+  @ApiOperation({
+    summary: 'Emite a venda de um ingresso unitário para uma sessão',
+  })
   create(@Body() createIngressoDto: CreateIngressoDto) {
     return this.ingressoService.create(createIngressoDto);
   }

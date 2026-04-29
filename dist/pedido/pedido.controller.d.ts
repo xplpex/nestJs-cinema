@@ -7,16 +7,22 @@ export declare class PedidoController {
         ingressos: {
             id: number;
             sessaoId: number;
+            pedidoId: number | null;
             tipo: string;
             valorPago: number;
-            pedidoId: number | null;
         }[];
-        combos: {
-            nome: string;
+        itensCombo: ({
+            combo: {
+                id: number;
+                nome: string;
+                descricao: string;
+                preco: number;
+            };
+        } & {
             id: number;
-            descricao: string;
-            preco: number;
-        }[];
+            pedidoId: number;
+            comboId: number;
+        })[];
     } & {
         id: number;
         valorTotal: number;
@@ -26,16 +32,22 @@ export declare class PedidoController {
         ingressos: {
             id: number;
             sessaoId: number;
+            pedidoId: number | null;
             tipo: string;
             valorPago: number;
-            pedidoId: number | null;
         }[];
-        combos: {
-            nome: string;
+        itensCombo: ({
+            combo: {
+                id: number;
+                nome: string;
+                descricao: string;
+                preco: number;
+            };
+        } & {
             id: number;
-            descricao: string;
-            preco: number;
-        }[];
+            pedidoId: number;
+            comboId: number;
+        })[];
     } & {
         id: number;
         valorTotal: number;
@@ -45,16 +57,22 @@ export declare class PedidoController {
         ingressos: {
             id: number;
             sessaoId: number;
+            pedidoId: number | null;
             tipo: string;
             valorPago: number;
-            pedidoId: number | null;
         }[];
-        combos: {
-            nome: string;
+        itensCombo: ({
+            combo: {
+                id: number;
+                nome: string;
+                descricao: string;
+                preco: number;
+            };
+        } & {
             id: number;
-            descricao: string;
-            preco: number;
-        }[];
+            pedidoId: number;
+            comboId: number;
+        })[];
     } & {
         id: number;
         valorTotal: number;

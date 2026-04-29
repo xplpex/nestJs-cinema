@@ -35,7 +35,9 @@ let PedidoController = class PedidoController {
 exports.PedidoController = PedidoController;
 __decorate([
     (0, common_1.Post)(),
-    (0, swagger_1.ApiOperation)({ summary: 'Fecha um carrinho consolidando um novo pedido com ingressos e combos' }),
+    (0, swagger_1.ApiOperation)({
+        summary: 'Fecha um carrinho consolidando um novo pedido com ingressos e combos',
+    }),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [create_pedido_dto_1.CreatePedidoDto]),

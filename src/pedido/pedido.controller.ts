@@ -1,4 +1,11 @@
-import { Controller, Get, Post, Body, Param, ParseIntPipe } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  ParseIntPipe,
+} from '@nestjs/common';
 import { PedidoService } from './pedido.service';
 import { CreatePedidoDto } from './dto/create-pedido.dto';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
@@ -9,7 +16,10 @@ export class PedidoController {
   constructor(private readonly pedidoService: PedidoService) {}
 
   @Post()
-  @ApiOperation({ summary: 'Fecha um carrinho consolidando um novo pedido com ingressos e combos' })
+  @ApiOperation({
+    summary:
+      'Fecha um carrinho consolidando um novo pedido com ingressos e combos',
+  })
   create(@Body() createPedidoDto: CreatePedidoDto) {
     return this.pedidoService.create(createPedidoDto);
   }

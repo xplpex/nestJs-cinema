@@ -18,10 +18,10 @@ let FilmeService = class FilmeService {
         this.prisma = prisma;
     }
     async create(createFilmeDto) {
-        const genero = await this.prisma.genero.findUnique({
+        const generoExistente = await this.prisma.genero.findUnique({
             where: { id: createFilmeDto.generoId },
         });
-        if (!genero) {
+        if (!generoExistente) {
             throw new common_1.NotFoundException('Gênero informado não existe.');
         }
         return this.prisma.filme.create({
@@ -39,7 +39,7 @@ let FilmeService = class FilmeService {
     async findOne(id) {
         const filme = await this.prisma.filme.findUnique({
             where: { id },
-            include: { genero: true }
+            include: { genero: true },
         });
         if (!filme)
             throw new common_1.NotFoundException('Filme não encontrado');

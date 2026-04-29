@@ -16,7 +16,7 @@ exports.SessaoModule = SessaoModule;
 exports.SessaoModule = SessaoModule = __decorate([
     (0, common_1.Module)({
         controllers: [sessao_controller_1.SessaoController],
-        providers: [sessao_service_1.SessaoService]
+        providers: [sessao_service_1.SessaoService],
     })
 ], SessaoModule);
 //# sourceMappingURL=sessao.module.js.map

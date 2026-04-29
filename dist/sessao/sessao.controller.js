@@ -50,7 +50,9 @@ __decorate([
 ], SessaoController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)(':id'),
-    (0, swagger_1.ApiOperation)({ summary: 'Dados únicos de uma sessão com IDs atrelados relatados' }),
+    (0, swagger_1.ApiOperation)({
+        summary: 'Dados únicos de uma sessão com IDs atrelados relatados',
+    }),
     __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Number]),

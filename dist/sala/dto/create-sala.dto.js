@@ -18,14 +18,20 @@ class CreateSalaDto {
 }
 exports.CreateSalaDto = CreateSalaDto;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Número identificador da sala física', example: 1 }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Número identificador da sala física',
+        example: 1,
+    }),
     (0, class_validator_1.IsNumber)(),
     (0, class_validator_1.Min)(1),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", Number)
 ], CreateSalaDto.prototype, "numero", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Capacidade máxima de pessoas nesta sala', example: 100 }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Capacidade máxima de pessoas nesta sala',
+        example: 100,
+    }),
     (0, class_validator_1.IsNumber)(),
     (0, class_validator_1.Min)(1),
     __metadata("design:type", Number)

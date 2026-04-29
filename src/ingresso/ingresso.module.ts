@@ -4,6 +4,6 @@ import { IngressoService } from './ingresso.service';
 
 @Module({
   controllers: [IngressoController],
-  providers: [IngressoService]
+  providers: [IngressoService],
 })
 export class IngressoModule {}

@@ -1,4 +1,8 @@
-import { Injectable, ConflictException, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateSalaDto } from './dto/create-sala.dto';
 
@@ -6,13 +10,15 @@ import { CreateSalaDto } from './dto/create-sala.dto';
 export class SalaService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(createSalaDto: CreateSalaDto) {
+  async create(createSalaDto: CreateSalaDto) {
     const salaExistente = await this.prisma.sala.findUnique({
       where: { numero: createSalaDto.numero },
     });
 
     if (salaExistente) {
-      throw new ConflictException(`A Sala número ${createSalaDto.numero} já existe.`);
+      throw new ConflictException(
+        `A Sala número ${createSalaDto.numero} já existe.`,
+      );
     }
 
     return this.prisma.sala.create({

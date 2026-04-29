@@ -16,7 +16,7 @@ exports.PedidoModule = PedidoModule;
 exports.PedidoModule = PedidoModule = __decorate([
     (0, common_1.Module)({
         controllers: [pedido_controller_1.PedidoController],
-        providers: [pedido_service_1.PedidoService]
+        providers: [pedido_service_1.PedidoService],
     })
 ], PedidoModule);
 //# sourceMappingURL=pedido.module.js.map

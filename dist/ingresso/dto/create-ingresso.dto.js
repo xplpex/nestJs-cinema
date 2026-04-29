@@ -19,19 +19,28 @@ class CreateIngressoDto {
 }
 exports.CreateIngressoDto = CreateIngressoDto;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'ID da sessão que o cliente vai assistir', example: 1 }),
+    (0, swagger_1.ApiProperty)({
+        description: 'ID da sessão que o cliente vai assistir',
+        example: 1,
+    }),
     (0, class_validator_1.IsNumber)(),
     (0, class_validator_1.Min)(1),
     __metadata("design:type", Number)
 ], CreateIngressoDto.prototype, "sessaoId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Tipo do ingresso, geralmente Meia ou Inteira', example: 'Inteira' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Tipo do ingresso, geralmente Meia ou Inteira',
+        example: 'Inteira',
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
 ], CreateIngressoDto.prototype, "tipo", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'O valor final pago pelo cliente nesse ingresso específico', example: 30.00 }),
+    (0, swagger_1.ApiProperty)({
+        description: 'O valor final pago pelo cliente nesse ingresso específico',
+        example: 30.0,
+    }),
     (0, class_validator_1.IsNumber)(),
     (0, class_validator_1.Min)(0),
     __metadata("design:type", Number)

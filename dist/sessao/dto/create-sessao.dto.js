@@ -32,13 +32,19 @@ __decorate([
     __metadata("design:type", Number)
 ], CreateSessaoDto.prototype, "salaId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Data e Hora de início da sessão (formato ISO 8601)', example: '2023-11-20T19:00:00Z' }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Data e Hora de início da sessão (formato ISO 8601)',
+        example: '2023-11-20T19:00:00Z',
+    }),
     (0, class_validator_1.IsDateString)(),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
 ], CreateSessaoDto.prototype, "dataHorario", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Valor padrão do ingresso (inteira)', example: 30.00 }),
+    (0, swagger_1.ApiProperty)({
+        description: 'Valor padrão do ingresso (inteira)',
+        example: 30.0,
+    }),
     (0, class_validator_1.IsNumber)(),
     (0, class_validator_1.Min)(0),
     __metadata("design:type", Number)

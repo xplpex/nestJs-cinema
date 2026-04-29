@@ -1,4 +1,11 @@
-import { Controller, Get, Post, Body, Param, ParseIntPipe } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  ParseIntPipe,
+} from '@nestjs/common';
 import { SessaoService } from './sessao.service';
 import { CreateSessaoDto } from './dto/create-sessao.dto';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
@@ -10,7 +17,7 @@ export class SessaoController {
 
   @Post()
   @ApiOperation({ summary: 'Abre uma nova sessão para exibição' })
-  create(@Body() createSessaoDto: CreateSessaoDto) {
+  create(@Body() createSessaoDto: CreateSessaoDto) {
     return this.sessaoService.create(createSessaoDto);
   }
 
@@ -21,7 +28,9 @@ export class SessaoController {
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Dados únicos de uma sessão com IDs atrelados relatados' })
+  @ApiOperation({
+    summary: 'Dados únicos de uma sessão com IDs atrelados relatados',
+  })
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.sessaoService.findOne(id);
   }

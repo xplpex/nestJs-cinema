@@ -18,17 +18,21 @@ let SessaoService = class SessaoService {
         this.prisma = prisma;
     }
     async create(createSessaoDto) {
-        const filme = await this.prisma.filme.findUnique({ where: { id: createSessaoDto.filmeId } });
+        const filme = await this.prisma.filme.findUnique({
+            where: { id: createSessaoDto.filmeId },
+        });
         if (!filme)
             throw new common_1.NotFoundException('Filme não existe');
-        const sala = await this.prisma.sala.findUnique({ where: { id: createSessaoDto.salaId } });
+        const sala = await this.prisma.sala.findUnique({
+            where: { id: createSessaoDto.salaId },
+        });
         if (!sala)
             throw new common_1.NotFoundException('Sala não existe');
         const novoInicio = new Date(createSessaoDto.dataHorario);
         const novoFim = new Date(novoInicio.getTime() + filme.duracao * 60000);
         const sessoesExistentes = await this.prisma.sessao.findMany({
             where: { salaId: sala.id },
-            include: { filme: true }
+            include: { filme: true },
         });
         for (const sessao of sessoesExistentes) {
             const inicioExistente = new Date(sessao.dataHorario);
@@ -42,21 +46,21 @@ let SessaoService = class SessaoService {
             include: {
                 filme: true,
                 sala: true,
-            }
+            },
         });
     }
     async findAll() {
         return this.prisma.sessao.findMany({
             include: {
                 filme: { include: { genero: true } },
-                sala: true
-            }
+                sala: true,
+            },
         });
     }
     async findOne(id) {
         const sessao = await this.prisma.sessao.findUnique({
             where: { id },
-            include: { filme: true, sala: true }
+            include: { filme: true, sala: true },
         });
         if (!sessao)
             throw new common_1.NotFoundException('Sessão não encontrada');

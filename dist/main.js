@@ -20,5 +20,8 @@ async function bootstrap() {
     swagger_1.SwaggerModule.setup('api', app, document);
     await app.listen(process.env.PORT ?? 3000);
 }
-bootstrap();
+bootstrap().catch((err) => {
+    process.stderr.write(`${String(err)}\n`);
+    process.exit(1);
+});
 //# sourceMappingURL=main.js.map

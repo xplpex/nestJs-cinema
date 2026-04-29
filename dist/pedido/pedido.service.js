@@ -18,50 +18,56 @@ let PedidoService = class PedidoService {
         this.prisma = prisma;
     }
     async create(createPedidoDto) {
+        const ingressosIds = createPedidoDto.ingressosIds || [];
+        const combosIds = createPedidoDto.combosIds || [];
         const ingressos = await this.prisma.ingresso.findMany({
-            where: { id: { in: createPedidoDto.ingressosIds } }
+            where: { id: { in: ingressosIds } },
         });
+        const combosIdsUnicos = [...new Set(combosIds)];
         const combos = await this.prisma.combo.findMany({
-            where: { id: { in: createPedidoDto.combosIds } }
+            where: { id: { in: combosIdsUnicos } },
         });
-        if (ingressos.length !== createPedidoDto.ingressosIds.length) {
+        if (ingressosIds.length > 0 && ingressos.length !== ingressosIds.length) {
             throw new common_1.NotFoundException('Algum Ingresso listado não foi encontrado no banco.');
         }
-        if (combos.length !== createPedidoDto.combosIds.length) {
+        if (combosIds.length > 0 && combos.length !== combosIdsUnicos.length) {
             throw new common_1.NotFoundException('Algum Combo listado não foi encontrado no banco.');
         }
         let valorCalculado = 0;
         for (const ingresso of ingressos) {
             valorCalculado += ingresso.valorPago;
         }
-        for (const combo of combos) {
-            valorCalculado += combo.preco;
+        const comboMap = new Map(combos.map((c) => [c.id, c]));
+        for (const comboId of combosIds) {
+            const combo = comboMap.get(comboId);
+            if (combo)
+                valorCalculado += combo.preco;
         }
         return this.prisma.pedido.create({
             data: {
                 valorTotal: valorCalculado,
                 ingressos: {
-                    connect: createPedidoDto.ingressosIds.map(id => ({ id }))
+                    connect: ingressosIds.map((id) => ({ id })),
                 },
-                combos: {
-                    connect: createPedidoDto.combosIds.map(id => ({ id }))
-                }
+                itensCombo: {
+                    create: combosIds.map((id) => ({ comboId: id })),
+                },
             },
             include: {
                 ingressos: true,
-                combos: true
-            }
+                itensCombo: { include: { combo: true } },
+            },
         });
     }
     async findAll() {
         return this.prisma.pedido.findMany({
-            include: { ingressos: true, combos: true }
+            include: { ingressos: true, itensCombo: { include: { combo: true } } },
         });
     }
     async findOne(id) {
         const pedido = await this.prisma.pedido.findUnique({
             where: { id },
-            include: { ingressos: true, combos: true }
+            include: { ingressos: true, itensCombo: { include: { combo: true } } },
         });
         if (!pedido)
             throw new common_1.NotFoundException('Pedido não processado/encontrado');

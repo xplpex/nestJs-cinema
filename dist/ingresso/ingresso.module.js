@@ -16,7 +16,7 @@ exports.IngressoModule = IngressoModule;
 exports.IngressoModule = IngressoModule = __decorate([
     (0, common_1.Module)({
         controllers: [ingresso_controller_1.IngressoController],
-        providers: [ingresso_service_1.IngressoService]
+        providers: [ingresso_service_1.IngressoService],
     })
 ], IngressoModule);
 //# sourceMappingURL=ingresso.module.js.map

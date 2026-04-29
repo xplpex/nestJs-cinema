@@ -12,12 +12,18 @@ export class CreateSessaoDto {
   @Min(1)
   salaId: number;
 
-  @ApiProperty({ description: 'Data e Hora de início da sessão (formato ISO 8601)', example: '2023-11-20T19:00:00Z' })
+  @ApiProperty({
+    description: 'Data e Hora de início da sessão (formato ISO 8601)',
+    example: '2023-11-20T19:00:00Z',
+  })
   @IsDateString()
   @IsNotEmpty()
   dataHorario: string;
 
-  @ApiProperty({ description: 'Valor padrão do ingresso (inteira)', example: 30.00 })
+  @ApiProperty({
+    description: 'Valor padrão do ingresso (inteira)',
+    example: 30.0,
+  })
   @IsNumber()
   @Min(0)
   valorIngresso: number;

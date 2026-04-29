@@ -4,6 +4,6 @@ import { SessaoService } from './sessao.service';
 
 @Module({
   controllers: [SessaoController],
-  providers: [SessaoService]
+  providers: [SessaoService],
 })
 export class SessaoModule {}

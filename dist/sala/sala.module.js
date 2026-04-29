@@ -16,7 +16,7 @@ exports.SalaModule = SalaModule;
 exports.SalaModule = SalaModule = __decorate([
     (0, common_1.Module)({
         controllers: [sala_controller_1.SalaController],
-        providers: [sala_service_1.SalaService]
+        providers: [sala_service_1.SalaService],
     })
 ], SalaModule);
 //# sourceMappingURL=sala.module.js.map

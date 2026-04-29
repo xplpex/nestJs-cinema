@@ -32,10 +32,10 @@ let SalaService = class SalaService {
         return this.prisma.sala.findMany();
     }
     async findOne(id) {
-        const sala = await this.prisma.sala.findUnique({ where: { id } });
-        if (!sala)
+        const salaBuscada = await this.prisma.sala.findUnique({ where: { id } });
+        if (!salaBuscada)
             throw new common_1.NotFoundException('Sala não encontrada.');
-        return sala;
+        return salaBuscada;
     }
 };
 exports.SalaService = SalaService;

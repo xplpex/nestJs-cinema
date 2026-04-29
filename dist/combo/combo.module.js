@@ -16,7 +16,7 @@ exports.ComboModule = ComboModule;
 exports.ComboModule = ComboModule = __decorate([
     (0, common_1.Module)({
         controllers: [combo_controller_1.ComboController],
-        providers: [combo_service_1.ComboService]
+        providers: [combo_service_1.ComboService],
     })
 ], ComboModule);
 //# sourceMappingURL=combo.module.js.map
